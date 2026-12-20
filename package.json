@@ -39,16 +39,16 @@
     "access": "public"
   },
   "dependencies": {
-    "highlight.js": "^11.5.0",
-    "marked": "^14.0.0"
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.2"
   },
   "devDependencies": {
     "@x-govuk/eslint-config": "^0.0.3",
-    "np": "^10.0.0",
-    "prettier": "^3.1.0",
-    "stylelint": "^16.0.0",
-    "stylelint-config-gds": "^2.0.0",
-    "stylelint-order": "^6.0.4"
+    "np": "^12.1.1",
+    "prettier": "^3.10.3",
+    "stylelint": "^17.16.0",
+    "stylelint-config-gds": "^3.0.0",
+    "stylelint-order": "^9.0.0"
   },
   "engines": {
     "node": ">=24"
