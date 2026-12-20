@@ -1,4 +1,4 @@
-const highlightJs = require('highlight.js')
+import highlightJs from 'highlight.js'
 
 /**
  * Escape HTML special characters
@@ -21,7 +21,7 @@ const escapeHtml = (text) =>
  * @param {object} [options] - Options for the extension
  * @returns {object} A MarkedExtension to be passed to `marked.use()`
  */
-module.exports = function (options = {}) {
+export default function govukMarkdown(options = {}) {
   return {
     renderer: {
       // Block quotes
@@ -169,3 +169,6 @@ module.exports = function (options = {}) {
     }
   }
 }
+
+// Allow CommonJS consumers to `require('govuk-markdown')` and get the function
+export { govukMarkdown as 'module.exports' }

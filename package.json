@@ -16,7 +16,13 @@
   "files": [
     "x-govuk"
   ],
+  "type": "module",
   "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./x-govuk/*": "./x-govuk/*",
+    "./package.json": "./package.json"
+  },
   "sass": "x-govuk/all.scss",
   "repository": {
     "type": "git",

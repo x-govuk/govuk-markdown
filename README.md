@@ -14,18 +14,20 @@ Node.js v24 or later.
 
 ## Usage
 
-```js
-const { marked } = require('marked')
-const govukMarkdown = require('govuk-markdown')
-
-marked.use(govukMarkdown())
-```
-
-If you are using [ES modules](https://nodejs.org/api/esm.html#introduction), import as follows:
+This package is an [ES module](https://nodejs.org/api/esm.html#introduction):
 
 ```js
 import { marked } from 'marked'
 import govukMarkdown from 'govuk-markdown'
+
+marked.use(govukMarkdown())
+```
+
+You can still load it from CommonJS, as Node.js v24 supports `require()` of ES modules:
+
+```js
+const { marked } = require('marked')
+const govukMarkdown = require('govuk-markdown')
 
 marked.use(govukMarkdown())
 ```
@@ -81,8 +83,8 @@ In addition to [marked’s options](https://marked.js.org/using_advanced#options
 For example:
 
 ```js
-const { marked } = require('marked')
-const { govukMarkdown } = require('govuk-markdown')
+import { marked } from 'marked'
+import govukMarkdown from 'govuk-markdown'
 
 marked.use(govukMarkdown({
   headingsStartWith: 'xl'
