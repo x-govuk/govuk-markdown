@@ -1,9 +1,9 @@
-const assert = require('node:assert/strict')
-const test = require('node:test')
+import assert from 'node:assert/strict'
+import test from 'node:test'
 
-const { marked } = require('marked')
+import { marked } from 'marked'
 
-const govukMarkdown = require('../index.js')
+import govukMarkdown from '../index.js'
 
 marked.use(govukMarkdown())
 
