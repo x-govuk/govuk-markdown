@@ -1,6 +1,20 @@
 const highlightJs = require('highlight.js')
 
 /**
+ * Escape HTML special characters
+ *
+ * @param {string} text - Text to escape
+ * @returns {string} Escaped text
+ */
+const escapeHtml = (text) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;')
+
+/**
  * Add GOV.UK typography classes to blockquotes, headings, paragraphs, links,
  * lists, section breaks and tables
  *
@@ -80,7 +94,7 @@ module.exports = function (options = {}) {
       checkbox({ checked }) {
         return `<span class="x-govuk-checkbox"><input class="x-govuk-checkbox__input" type="checkbox"${
           checked ? ' checked' : ''
-        } disabled><span class="x-govuk-checkbox__pseudo"></span></span>`
+        } disabled><span class="x-govuk-checkbox__pseudo"></span></span> `
       },
 
       // Section break
@@ -135,18 +149,17 @@ module.exports = function (options = {}) {
         highlightJs.configure({ classPrefix: 'x-govuk-code__' })
 
         if (language) {
-          // Code language has been set, or can be determined
-          let code
-          if (highlightJs.getLanguage(language)) {
-            code = highlightJs.highlight(text, { language }).value
-          } else {
-            code = highlightJs.highlightAuto(text).value
-          }
+          // Only highlight languages highlight.js knows about; auto-detection
+          // is unreliable and its guesses change between releases
+          const code = highlightJs.getLanguage(language)
+            ? highlightJs.highlight(text, { language }).value
+            : escapeHtml(text)
+
           return `<pre class="x-govuk-code x-govuk-code--block x-govuk-code__language--${language}" tabindex="0"><code>${code}</code></pre>\n`
         }
 
         // No language found, so render as plain text
-        return `<pre class="x-govuk-code x-govuk-code--block" tabindex="0">${text}</pre>\n`
+        return `<pre class="x-govuk-code x-govuk-code--block" tabindex="0">${escapeHtml(text)}</pre>\n`
       },
 
       // Inline code

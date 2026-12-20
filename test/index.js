@@ -159,6 +159,15 @@ test('Renders code block with preformatted text', () => {
   )
 })
 
+test('Renders code block with escaped HTML', () => {
+  const result = marked('```\n<b>Bold</b> & "quoted"\n```')
+
+  assert.equal(
+    result,
+    '<pre class="x-govuk-code x-govuk-code--block" tabindex="0">&lt;b&gt;Bold&lt;/b&gt; &amp; &quot;quoted&quot;</pre>\n'
+  )
+})
+
 test('Renders code block with highlighted syntax', () => {
   const result = marked("```js\nconsole.log('Hello, World!')\n```")
 
@@ -169,11 +178,11 @@ test('Renders code block with highlighted syntax', () => {
 })
 
 test('Renders code block with unknown syntax', () => {
-  const result = marked('```foo\n^^^Hello, World^^^\n```')
+  const result = marked('```foo\n^^^Hello, World^^^\n<b>Bold</b>\n```')
 
   assert.equal(
     result,
-    '<pre class="x-govuk-code x-govuk-code--block x-govuk-code__language--foo" tabindex="0"><code>^^^Hello, World^^^</code></pre>\n'
+    '<pre class="x-govuk-code x-govuk-code--block x-govuk-code__language--foo" tabindex="0"><code>^^^Hello, World^^^\n&lt;b&gt;Bold&lt;/b&gt;</code></pre>\n'
   )
 })
 
