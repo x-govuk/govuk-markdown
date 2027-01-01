@@ -52,7 +52,7 @@
     "@x-govuk/eslint-config": "^0.0.3",
     "np": "^12.1.1",
     "prettier": "^3.10.3",
-    "stylelint": "^17.16.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-gds": "^3.0.0",
     "stylelint-order": "^9.0.0"
   },
